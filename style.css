@@ -1,0 +1,165 @@
+:root {
+    --verde-escuro: #2c5e3b;
+    --verde-claro: #4caf50;
+    --verde-palha: #e8f5e9;
+    --cor-texto: #333;
+    --cor-fundo: #f4f7f5;
+    --branco: #ffffff;
+    --cor-certo: #2e7d32;
+    --cor-errado: #c62828;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Cabeçalho */
+header {
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    padding: 2rem 0;
+    text-align: center;
+    border-bottom: 5px solid var(--verde-claro);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Área Principal */
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+/* Card do Quiz */
+.card {
+    background: var(--branco);
+    width: 100%;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.card h2 {
+    color: var(--verde-escuro);
+    margin-bottom: 1rem;
+}
+
+.card p {
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+/* Barra de Progresso */
+.barra-progresso {
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    height: 10px;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+#progresso {
+    background-color: var(--verde-claro);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* Grade de Opções (Layout que muda conforme a tela) */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 coluna no celular */
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Botões */
+.btn {
+    background-color: var(--verde-claro);
+    color: var(--branco);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    width: 100%;
+}
+
+.btn:hover {
+    background-color: var(--verde-escuro);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.option-btn {
+    background-color: var(--verde-palha);
+    color: var(--verde-escuro);
+    border: 2px solid transparent;
+    text-align: left;
+}
+
+.option-btn:hover {
+    background-color: #c8e6c9;
+}
+
+/* Classes de feedback ativadas pelo JS */
+.hide { display: none !important; }
+.correct { background-color: var(--cor-certo) !important; color: white; }
+.wrong { background-color: var(--cor-errado) !important; color: white; }
+
+.feedback-msg {
+    margin: 1rem 0;
+    padding: 0.8rem;
+    border-radius: 6px;
+    font-weight: bold;
+}
+.correct-msg { color: var(--cor-certo); background-color: #e8f5e9; }
+.wrong-msg { color: var(--cor-errado); background-color: #ffebee; }
+
+/* Rodapé */
+footer {
+    background-color: #222;
+    color: #aaa;
+    text-align: center;
+    padding: 1.5rem 0;
+    font-size: 0.9rem;
+}
+
+/* 📱 RESPONSIVIDADE: Telas maiores (Tablets e Computadores) */
+@media (min-width: 500px) {
+    header h1 { font-size: 2.3rem; }
+    .options-grid {
+        grid-template-columns: 1fr 1fr; /* Passa para 2 colunas no PC */
+    }
+    .btn { width: auto; display: inline-block; }
+    .option-btn { width: 100%; }
+}
